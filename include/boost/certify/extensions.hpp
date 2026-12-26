@@ -11,20 +11,14 @@ namespace boost
 namespace certify
 {
 
-template<class AsyncStream>
 string_view
-sni_hostname(asio::ssl::stream<AsyncStream> const& stream);
+sni_hostname(auto const& stream);
 
-template<class AsyncStream>
 void
-sni_hostname(asio::ssl::stream<AsyncStream>& stream,
-             std::string const& hostname,
-             system::error_code& ec);
+sni_hostname(auto& stream, std::string const& hostname, system::error_code& ec);
 
-template<class AsyncStream>
 void
-sni_hostname(asio::ssl::stream<AsyncStream>& stream,
-             std::string const& hostname);
+sni_hostname(auto& stream, std::string const& hostname);
 
 } // namespace certify
 } // namespace boost

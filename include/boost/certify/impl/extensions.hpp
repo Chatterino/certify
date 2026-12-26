@@ -8,23 +8,19 @@ namespace boost
 namespace certify
 {
 
-template<class AsyncStream>
 string_view
-sni_hostname(asio::ssl::stream<AsyncStream> const& stream)
+sni_hostname(auto const& stream)
 {
-    auto handle =
-      const_cast<asio::ssl::stream<AsyncStream>&>(stream).native_handle();
+    auto handle = const_cast<std::remove_cvref_t<decltype(stream)>&>(stream)
+                    .native_handle();
     auto* hostname = SSL_get_servername(handle, TLSEXT_NAMETYPE_host_name);
     if (hostname == nullptr)
         return string_view{};
     return {hostname};
 }
 
-template<class AsyncStream>
 void
-sni_hostname(asio::ssl::stream<AsyncStream>& stream,
-             std::string const& hostname,
-             system::error_code& ec)
+sni_hostname(auto& stream, std::string const& hostname, system::error_code& ec)
 {
     auto ret =
       SSL_set_tlsext_host_name(stream.native_handle(), hostname.c_str());
@@ -35,10 +31,8 @@ sni_hostname(asio::ssl::stream<AsyncStream>& stream,
         ec = {};
 }
 
-template<class AsyncStream>
 void
-sni_hostname(asio::ssl::stream<AsyncStream>& stream,
-             std::string const& hostname)
+sni_hostname(auto& stream, std::string const& hostname)
 {
     system::error_code ec;
     sni_hostname(stream, hostname, ec);
